@@ -50,10 +50,11 @@ def pr_slide(pr, css, defs, idx):
     out += say(num, W - 8, 17, C["warm"] if not merged else C["ok"], 3, right=True)
     meta_y = 17 + 7 * s + 5
     out += dots([(8 + x, meta_y + y) for x, y in STAR], C["warm"])
-    meta = f"{short(pr['stars'])} STARS" + (f"   {pr['language'].upper()}" if pr["language"] else "") + f"   {pr['repo'].split('/')[0].upper()}"
+    owner, lang = pr["repo"].split("/")[0].upper(), pr["language"].upper()
+    meta = f"{short(pr['stars'])} STARS" + (f"   {lang}" if lang else "") + (f"   {owner}" if owner != lang else "")
     out += say(meta, 16, meta_y, C["mid"])
     # title, typed out line by line
-    title = "".join(ch for ch in pr["title"].upper() if ch in " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/#.,:+")
+    title = "".join(ch for ch in pr["title"].upper() if ch in " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/#.,:+()[]_")
     lines = textwrap.wrap(title, 43)[:2]
     for i, line in enumerate(lines):
         y = meta_y + 12 + i * 10

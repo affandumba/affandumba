@@ -67,6 +67,11 @@ def graphql(query, variables):
     return body["data"]
 
 
+def local_day(stamp):
+    """An API timestamp as a date in the owner's time zone, or "" if there is none."""
+    return dt.datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(TZ).date().isoformat() if stamp else ""
+
+
 def windows(start, end):
     """One-year windows from start to end; GitHub allows at most a year per query."""
     while start < end:
@@ -114,7 +119,7 @@ def main(login, out):
             "language": (repo["primaryLanguage"] or {}).get("name", ""),
             "number": pr["number"], "title": pr["title"], "url": pr["url"],
             "status": "MERGED" if pr["merged"] else "REVIEW",
-            "opened": pr["createdAt"][:10], "merged": (pr["mergedAt"] or "")[:10],
+            "opened": local_day(pr["createdAt"]), "merged": local_day(pr["mergedAt"]),
             "additions": pr["additions"], "deletions": pr["deletions"], "files": pr["changedFiles"],
         })
 
