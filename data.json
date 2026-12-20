@@ -2,9 +2,9 @@
  "login": "affandumba",
  "as_of": "2026-12-21",
  "joined": "2024-10-15",
- "contributions": 218,
+ "contributions": 220,
  "commits": 186,
- "prs": 15,
+ "prs": 16,
  "repos": 14,
  "weeks": [
   0,
@@ -18,7 +18,7 @@
   62,
   7,
   1,
-  12
+  14
  ],
  "best_day": {
   "date": "2026-11-24",
@@ -35,11 +35,25 @@
  ],
  "pr_states": {
   "merged": 14,
-  "open": 1,
+  "open": 2,
   "closed": 0
  },
- "pr_repos": 2,
+ "pr_repos": 3,
  "open_source": [
+  {
+   "repo": "python/typeshed",
+   "stars": 5166,
+   "language": "Python",
+   "number": 17268,
+   "title": "[pexpect] Fix types of run(), runu(), wait() and waitnoecho()",
+   "url": "https://github.com/python/typeshed/pull/17268",
+   "status": "REVIEW",
+   "opened": "2026-12-20",
+   "merged": "",
+   "additions": 132,
+   "deletions": 10,
+   "files": 3
+  },
   {
    "repo": "aio-libs/aiohttp",
    "stars": 16640,
