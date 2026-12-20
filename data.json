@@ -1,0 +1,58 @@
+{
+ "login": "affandumba",
+ "as_of": "2026-12-21",
+ "joined": "2024-10-15",
+ "contributions": 215,
+ "commits": 184,
+ "prs": 15,
+ "repos": 13,
+ "weeks": [
+  3,
+  0,
+  8,
+  31,
+  6,
+  0,
+  25,
+  62,
+  7,
+  1,
+  0,
+  9
+ ],
+ "best_day": {
+  "date": "2026-11-24",
+  "count": 62
+ },
+ "commit_days": [
+  13,
+  85,
+  33,
+  10,
+  18,
+  4,
+  21
+ ],
+ "pr_states": {
+  "merged": 14,
+  "open": 1,
+  "closed": 0
+ },
+ "pr_repos": 2,
+ "open_source": [
+  {
+   "repo": "aio-libs/aiohttp",
+   "stars": 16640,
+   "language": "Python",
+   "number": 14853,
+   "title": "Fix DigestAuthMiddleware ignoring Digest when another scheme comes first",
+   "url": "https://github.com/aio-libs/aiohttp/pull/14853",
+   "status": "REVIEW",
+   "opened": "2026-12-19",
+   "merged": "",
+   "additions": 122,
+   "deletions": 17,
+   "files": 4
+  }
+ ]
+}
