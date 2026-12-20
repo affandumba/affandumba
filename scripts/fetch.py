@@ -23,7 +23,6 @@ query($login: String!, $search: String!) {
   user(login: $login) {
     createdAt
     repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) { totalCount }
-    contributionsCollection { contributionCalendar { weeks { contributionDays { contributionCount } } } }
   }
   search(query: $search, type: ISSUE, first: 50) {
     nodes {
@@ -83,7 +82,7 @@ def main(login, out):
     joined = dt.datetime.fromisoformat(user["createdAt"].replace("Z", "+00:00"))
 
     total = commits = prs = 0
-    best = {"date": "", "count": 0}
+    per_day = {}
     by_day = [0] * 7  # Monday first
     states = {"merged": 0, "open": 0, "closed": 0}
     pr_repos = set()
@@ -93,9 +92,8 @@ def main(login, out):
         commits += c["totalCommitContributions"]
         prs += c["totalPullRequestContributions"]
         for w in c["contributionCalendar"]["weeks"]:
-            for x in w["contributionDays"]:
-                if x["contributionCount"] > best["count"]:
-                    best = {"date": x["date"], "count": x["contributionCount"]}
+            for x in w["contributionDays"]:  # a day on a window's edge comes in two parts
+                per_day[x["date"]] = per_day.get(x["date"], 0) + x["contributionCount"]
         for repo in c["commitContributionsByRepository"]:
             for n in repo["contributions"]["nodes"]:
                 by_day[dt.date.fromisoformat(n["occurredAt"][:10]).weekday()] += n["commitCount"]
@@ -120,7 +118,8 @@ def main(login, out):
             "additions": pr["additions"], "deletions": pr["deletions"], "files": pr["changedFiles"],
         })
 
-    weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
+    today = now.astimezone(TZ).date()
+    best_date = max(per_day, key=lambda k: (per_day[k], k))
     result = {
         "login": login,
         "as_of": now.astimezone(TZ).date().isoformat(),
@@ -129,8 +128,9 @@ def main(login, out):
         "commits": commits,
         "prs": prs,
         "repos": user["repositories"]["totalCount"],
-        "weeks": [sum(x["contributionCount"] for x in w["contributionDays"]) for w in weeks[-12:]],
-        "best_day": best,
+        # 12 rolling weeks; the last one is the 7 days up to today
+        "weeks": [sum(per_day.get((today - dt.timedelta(days=7 * (11 - i) + k)).isoformat(), 0) for k in range(7)) for i in range(12)],
+        "best_day": {"date": best_date, "count": per_day[best_date]},
         "commit_days": by_day,
         "pr_states": states,
         "pr_repos": len(pr_repos),
