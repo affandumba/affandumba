@@ -42,7 +42,7 @@
  "open_source": [
   {
    "repo": "python/typeshed",
-   "stars": 5166,
+   "stars": 5167,
    "language": "Python",
    "number": 17268,
    "title": "[pexpect] Fix types of run(), runu(), wait() and waitnoecho()",
@@ -56,7 +56,7 @@
   },
   {
    "repo": "aio-libs/aiohttp",
-   "stars": 16640,
+   "stars": 16641,
    "language": "Python",
    "number": 14853,
    "title": "Fix DigestAuthMiddleware ignoring Digest when another scheme comes first",
