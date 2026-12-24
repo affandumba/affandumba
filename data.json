@@ -1,20 +1,20 @@
 {
  "login": "affandumba",
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "joined": "2024-10-15",
  "contributions": 221,
  "commits": 187,
  "prs": 16,
  "repos": 14,
  "weeks": [
-  0,
   3,
+  0,
   8,
   31,
   2,
   4,
-  7,
-  80,
+  17,
+  70,
   0,
   8,
   0,
@@ -42,7 +42,7 @@
  "open_source": [
   {
    "repo": "python/typeshed",
-   "stars": 5166,
+   "stars": 5167,
    "language": "Python",
    "number": 17268,
    "title": "[pexpect] Fix types of run(), runu(), wait() and waitnoecho()",
@@ -56,7 +56,7 @@
   },
   {
    "repo": "aio-libs/aiohttp",
-   "stars": 16668,
+   "stars": 16666,
    "language": "Python",
    "number": 14853,
    "title": "Fix DigestAuthMiddleware ignoring Digest when another scheme comes first",
